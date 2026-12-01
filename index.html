@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanzhang (Helen) Liu</title>
+<meta name="description" content="Hanzhang (Helen) Liu is an undergraduate researcher at UCLA working on tractable probabilistic models for language models and statistical methods for single-cell genomics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fbfcfd;
+    --ink: #1b2433;
+    --muted: #5b6676;
+    --line: #dce3ea;
+    --accent: #3b4cca;
+    --tint: #eef1fb;
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #141a24;
+      --ink: #e6eaf0;
+      --muted: #9aa5b5;
+      --line: #2b3545;
+      --accent: #9aa6ff;
+      --tint: #1d2536;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .page { max-width: 54rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
+
+  /* Top bar */
+  .top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: 0.5rem 1.5rem; padding: 1.5rem 0; font-size: 0.95rem;
+  }
+  .top .who { font-weight: 600; color: var(--ink); text-decoration: none; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  .top nav a { color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--accent); text-decoration: underline; }
+
+  /* Intro */
+  .intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem;
+    align-items: center; padding: 3rem 0 3.5rem;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(2.4rem, 6vw, 3.5rem); line-height: 1.08;
+    letter-spacing: -0.015em; margin: 0 0 1.25rem;
+  }
+  .intro p { margin: 0 0 1rem; max-width: 34rem; }
+  .contact { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 0.98rem; }
+
+  figure.hmm { margin: 0; }
+  figure.hmm svg { width: 100%; height: auto; display: block; }
+  figure.hmm figcaption { font-size: 0.85rem; color: var(--muted); line-height: 1.45; margin-top: 0.75rem; }
+  .hmm .state { fill: var(--tint); stroke: var(--accent); stroke-width: 1.5; }
+  .hmm .obs { fill: var(--paper); stroke: var(--muted); stroke-width: 1.25; }
+  .hmm .edge { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+  .hmm .emit { stroke: var(--muted); stroke-width: 1.25; fill: none; }
+  .hmm text { font-family: var(--serif); font-style: italic; font-size: 15px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+  .hmm text.tok { font-family: var(--sans); font-style: normal; font-size: 12px; fill: var(--muted); }
+
+  /* Sections */
+  section { border-top: 1px solid var(--line); padding: 2.75rem 0 1rem; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; line-height: 1.2; margin: 0 0 1.75rem; }
+  h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; margin: 0; }
+
+  .paper { margin: 0 0 2rem; max-width: 42rem; }
+  .paper h3 { font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; }
+  .paper p { margin: 0.35rem 0 0; }
+  .paper .links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; margin-top: 0.6rem; font-size: 0.98rem; }
+  .note { color: var(--muted); }
+
+  .entry { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 0.25rem 2rem; margin: 0 0 2.25rem; }
+  .entry .when { color: var(--muted); font-size: 0.95rem; padding-top: 0.1rem; font-variant-numeric: tabular-nums; }
+  .entry .where { margin: 0.1rem 0 0; color: var(--muted); }
+  .entry .topic { margin: 0.6rem 0 0; font-weight: 500; }
+  .entry ul { margin: 0.4rem 0 0; padding-left: 1.1rem; max-width: 38rem; }
+  .entry li { margin-bottom: 0.3rem; }
+  .entry li::marker { color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding-top: 1.5rem; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 720px) {
+    .intro { grid-template-columns: 1fr; gap: 2rem; padding: 1.5rem 0 2.5rem; }
+    figure.hmm { max-width: 17rem; }
+    .entry { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <a class="who" href="#top">Hanzhang (Helen) Liu</a>
+    <nav aria-label="Sections">
+      <a href="#papers">Papers</a>
+      <a href="#research">Research</a>
+      <a href="#industry">Industry</a>
+      <a href="#projects">Projects</a>
+      <a href="#honors">Honors</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="intro">
+      <div>
+        <h1>Hanzhang (Helen) Liu</h1>
+        <p>I am an undergraduate at UCLA studying Computational &amp; Systems Biology, with minors in Data Science Engineering, Biological Data Science, and Mathematics.</p>
+        <p>I work on tractable probabilistic models and how they can steer language models, in the <strong>StarAI Lab</strong> with Prof. Guy Van den Broeck. Before that I built statistical methods for single-cell genomics with Prof. Sriram Sankararaman.</p>
+        <ul class="contact">
+          <li><a href="mailto:helenwolfie@g.ucla.edu">helenwolfie@g.ucla.edu</a></li>
+          <li><a href="https://github.com/HelenWolfie">GitHub</a></li>
+          <li><a href="https://openreview.net/profile?id=~Hanzhang_Liu3">OpenReview</a></li>
+        </ul>
+      </div>
+
+      <figure class="hmm">
+        <svg viewBox="0 0 272 170" role="img" aria-label="Diagram of a hidden Markov model: three hidden states in a chain, each emitting one observed token.">
+          <defs>
+            <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+            <marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+          </defs>
+          <path class="edge" d="M66 40 H112" marker-end="url(#arrA)"/>
+          <path class="edge" d="M160 40 H206" marker-end="url(#arrA)"/>
+          <path class="emit" d="M42 64 V104" marker-end="url(#arrM)"/>
+          <path class="emit" d="M136 64 V104" marker-end="url(#arrM)"/>
+          <path class="emit" d="M230 64 V104" marker-end="url(#arrM)"/>
+          <circle class="state" cx="42" cy="40" r="23"/>
+          <circle class="state" cx="136" cy="40" r="23"/>
+          <circle class="state" cx="230" cy="40" r="23"/>
+          <text x="42" y="40">z₁</text>
+          <text x="136" y="40">z₂</text>
+          <text x="230" y="40">z₃</text>
+          <rect class="obs" x="14" y="106" width="56" height="34" rx="6"/>
+          <rect class="obs" x="108" y="106" width="56" height="34" rx="6"/>
+          <rect class="obs" x="202" y="106" width="56" height="34" rx="6"/>
+          <text x="42" y="123">x₁</text>
+          <text x="136" y="123">x₂</text>
+          <text x="230" y="123">x₃</text>
+          <text class="tok" x="42" y="157">token</text>
+          <text class="tok" x="136" y="157">token</text>
+          <text class="tok" x="230" y="157">token</text>
+        </svg>
+        <figcaption>A hidden Markov model. My current work trains models like this as tractable proxies for a language model, so constraints on generated text can be computed exactly.</figcaption>
+      </figure>
+    </div>
+
+    <section id="papers">
+      <h2>Papers</h2>
+
+      <article class="paper">
+        <h3>How Should We Train Tractable Proxies for Language Models?</h3>
+        <p><strong>Hanzhang Liu</strong> et al. <span class="note">First author.</span></p>
+        <p>Manuscript under review. Accepted at the NeurIPS 2026 Workshop on Principles of Generative Modeling (PriGM); a separate version was accepted at the UAI 2026 Workshop on Tractable Probabilistic Modeling (TPM).</p>
+        <p class="links">
+          <a href="https://drive.google.com/file/d/1QkHAixVDb1PyKsvNNlHaIkcrtkYoz7hI/view">Read the PDF</a>
+          <a href="https://openreview.net/forum?id=2Wr0uOEcRW">NeurIPS PriGM version on OpenReview</a>
+          <a href="https://openreview.net/forum?id=QngaZJhw3v">UAI TPM version on OpenReview</a>
+        </p>
+      </article>
+
+      <article class="paper">
+        <h3>Doublet Detection in Droplet-Based Sequencing Data by Masked Gaussian Mixture Model</h3>
+        <p><strong>Hanzhang Liu</strong> et al. <span class="note">Second author.</span></p>
+        <p>Research manuscript.</p>
+        <p class="links">
+          <a href="https://drive.google.com/file/d/15oi78La9f-4SqBRyS2p-seuhOokvWx8L/view">Read the PDF</a>
+        </p>
+      </article>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+
+      <div class="entry">
+        <div class="when">Nov 2025 – present</div>
+        <div>
+          <h3>StarAI Lab, UCLA</h3>
+          <p class="where">Advisor: Prof. Guy Van den Broeck</p>
+          <p class="topic">Tractable proxies for language models</p>
+          <ul>
+            <li>Investigated probabilistic approaches to approximating language models with tractable hidden Markov model (HMM) proxies.</li>
+            <li>Developed a reverse-KL training approach that improves constraint-probability estimation, and designed HMM-supported decoding for controlled generation.</li>
+            <li>On language generation and detoxification tasks, reduced mean perplexity by 37.0% and mean toxicity by 26.8% relative to the maximum-likelihood baseline.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when">Sep 2024 – Mar 2026</div>
+        <div>
+          <h3>Machine Learning and Genomics Lab, UCLA</h3>
+          <p class="where">Advisor: Prof. Sriram Sankararaman</p>
+          <p class="topic">Doublet detection in single-cell sequencing data</p>
+          <ul>
+            <li>Developed a Gaussian mixture model approach for detecting doublets in single-cell mRNA and DNA methylation sequencing data.</li>
+            <li>Introduced a fine-tuning procedure that builds a separate distribution for doublets, improving overall PR-AUC by 10%.</li>
+            <li>Designed simulation experiments, ran downstream analyses, and benchmarked about five methods using Scanpy and Seurat.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when">Jan 2024 – Mar 2025</div>
+        <div>
+          <h3>Rational Altruism Lab</h3>
+          <p class="where">Advisor: Dr. Falk Lieder</p>
+          <p class="topic"><a href="https://www.researchgate.net/publication/378711108_Why_Aren%27t_People_More_Prosocial">Why aren’t people more prosocial?</a></p>
+          <ul>
+            <li>Designed an experimental study that uses situational dilemmas to investigate prosocial behavior and decision-making.</li>
+            <li>Analyzed behavioral responses with mixed-effects models and logistic regression.</li>
+            <li>Selected to present the research at the PURC Conference.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="industry">
+      <h2>Industry</h2>
+
+      <div class="entry">
+        <div class="when">Jun 2024 – Sep 2024</div>
+        <div>
+          <h3>Momenta</h3>
+          <p class="where">Full-time R&amp;D intern, Sensor Service Department</p>
+          <ul>
+            <li>Integrated an AI chatbot into autonomous-driving data-analysis workflows to automate routine tasks.</li>
+            <li>Worked with four departments to customize chatbot tools, saving about 1.5 days of data processing per week.</li>
+            <li>Built an AI tool that generates documentation comments for about 30,000 lines of C++ code.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <div class="entry">
+        <div class="when">Dec 2023 – Mar 2024</div>
+        <div>
+          <h3>Investigating humor with machine learning</h3>
+          <ul>
+            <li>Led a four-person team analyzing one million Reddit jokes, using K-means clustering to explore patterns in humorous text.</li>
+            <li>Developed custom tokenization and text embeddings, and trained a PyTorch model that reached an AUC of 0.91.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when">Mar 2024 – Jul 2024</div>
+        <div>
+          <h3>Image classification with deep learning</h3>
+          <ul>
+            <li>Implemented a custom convolutional neural network and adapted a ResNet architecture for photographic scene classification.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="honors">
+      <h2>Honors and education</h2>
+
+      <div class="entry">
+        <div class="when">Jun 2025 – Aug 2025</div>
+        <div>
+          <h3>Bruins in Genomics Summer Program, UCLA</h3>
+          <ul>
+            <li>Awarded a $3,000 scholarship to take part in an intensive genomics research program.</li>
+            <li>Presented a research poster on GMM-based doublet detection.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when">Oct 2023 – Jun 2027</div>
+        <div>
+          <h3>University of California, Los Angeles</h3>
+          <p class="where">B.S. in Computational &amp; Systems Biology. Minors in Data Science Engineering, Biological Data Science, and Mathematics.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when">Sep 2021 – May 2023</div>
+        <div>
+          <h3>United World College Changshu China</h3>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Hanzhang (Helen) Liu, <a href="mailto:helenwolfie@g.ucla.edu">helenwolfie@g.ucla.edu</a>
+  </footer>
+
+</div>
+</body>
+</html>

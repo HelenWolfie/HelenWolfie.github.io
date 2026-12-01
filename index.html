@@ -91,6 +91,12 @@
   .entry li { margin-bottom: 0.3rem; }
   .entry li::marker { color: var(--muted); }
 
+  .lead { margin: 0 0 1.5rem; max-width: 38rem; }
+  .cos { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1.5rem; margin: 0 0 2.25rem; }
+  .cos figure { margin: 0; }
+  .cos img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 12px; border: 1px solid var(--line); }
+  .cos figcaption { margin-top: 0.6rem; font-size: 0.95rem; line-height: 1.4; }
+
   footer { border-top: 1px solid var(--line); padding-top: 1.5rem; color: var(--muted); font-size: 0.9rem; }
 
   @media (max-width: 720px) {
@@ -111,6 +117,7 @@
       <a href="#industry">Industry</a>
       <a href="#projects">Projects</a>
       <a href="#honors">Honors</a>
+      <a href="#cosplay">Cosplay</a>
     </nav>
   </header>
 
@@ -271,6 +278,25 @@
         <div>
           <h3>United World College Changshu China</h3>
         </div>
+      </div>
+    </section>
+
+    <section id="cosplay">
+      <h2>Cosplay</h2>
+      <p class="lead">Outside of research, I enjoy doing cosplay.</p>
+      <div class="cos">
+        <figure>
+          <img src="1796135249122_6813f956f57eb73139c6b359af05906c.jpg" alt="Cosplay of Griffith from Berserk" loading="lazy" style="object-position: 55% 25%">
+          <figcaption><strong>Griffith</strong><br><span class="note">Berserk</span></figcaption>
+        </figure>
+        <figure>
+          <img src="1796135379055_c5585b49ee27250aaac2f85ee04c2643.jpg" alt="Cosplay of Sakiko Togawa from BanG Dream! Ave Mujica" loading="lazy" style="object-position: 45% 30%">
+          <figcaption><strong>Sakiko Togawa</strong><br><span class="note">BanG Dream! Ave Mujica</span></figcaption>
+        </figure>
+        <figure>
+          <img src="1796135402044_f91784280876032c8ee515a090af4bc8.jpg" alt="Cosplay of Kaveh from Genshin Impact" loading="lazy" style="object-position: 60% 35%">
+          <figcaption><strong>Kaveh</strong><br><span class="note">Genshin Impact</span></figcaption>
+        </figure>
       </div>
     </section>
   </main>

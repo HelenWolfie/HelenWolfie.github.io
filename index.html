@@ -69,15 +69,8 @@
   .intro p { margin: 0 0 1rem; max-width: 34rem; }
   .contact { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 0.98rem; }
 
-  figure.hmm { margin: 0; }
-  figure.hmm svg { width: 100%; height: auto; display: block; }
-  figure.hmm figcaption { font-size: 0.85rem; color: var(--muted); line-height: 1.45; margin-top: 0.75rem; }
-  .hmm .state { fill: var(--tint); stroke: var(--accent); stroke-width: 1.5; }
-  .hmm .obs { fill: var(--paper); stroke: var(--muted); stroke-width: 1.25; }
-  .hmm .edge { stroke: var(--accent); stroke-width: 1.5; fill: none; }
-  .hmm .emit { stroke: var(--muted); stroke-width: 1.25; fill: none; }
-  .hmm text { font-family: var(--serif); font-style: italic; font-size: 15px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
-  .hmm text.tok { font-family: var(--sans); font-style: normal; font-size: 12px; fill: var(--muted); }
+  figure.photo { margin: 0; }
+  figure.photo img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 42% 35%; display: block; border-radius: 12px; border: 1px solid var(--line); }
 
   /* Sections */
   section { border-top: 1px solid var(--line); padding: 2.75rem 0 1rem; }
@@ -102,7 +95,7 @@
 
   @media (max-width: 720px) {
     .intro { grid-template-columns: 1fr; gap: 2rem; padding: 1.5rem 0 2.5rem; }
-    figure.hmm { max-width: 17rem; }
+    figure.photo { max-width: 17rem; }
     .entry { grid-template-columns: 1fr; }
   }
 </style>
@@ -134,34 +127,8 @@
         </ul>
       </div>
 
-      <figure class="hmm">
-        <svg viewBox="0 0 272 170" role="img" aria-label="Diagram of a hidden Markov model: three hidden states in a chain, each emitting one observed token.">
-          <defs>
-            <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
-            <marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
-          </defs>
-          <path class="edge" d="M66 40 H112" marker-end="url(#arrA)"/>
-          <path class="edge" d="M160 40 H206" marker-end="url(#arrA)"/>
-          <path class="emit" d="M42 64 V104" marker-end="url(#arrM)"/>
-          <path class="emit" d="M136 64 V104" marker-end="url(#arrM)"/>
-          <path class="emit" d="M230 64 V104" marker-end="url(#arrM)"/>
-          <circle class="state" cx="42" cy="40" r="23"/>
-          <circle class="state" cx="136" cy="40" r="23"/>
-          <circle class="state" cx="230" cy="40" r="23"/>
-          <text x="42" y="40">z₁</text>
-          <text x="136" y="40">z₂</text>
-          <text x="230" y="40">z₃</text>
-          <rect class="obs" x="14" y="106" width="56" height="34" rx="6"/>
-          <rect class="obs" x="108" y="106" width="56" height="34" rx="6"/>
-          <rect class="obs" x="202" y="106" width="56" height="34" rx="6"/>
-          <text x="42" y="123">x₁</text>
-          <text x="136" y="123">x₂</text>
-          <text x="230" y="123">x₃</text>
-          <text class="tok" x="42" y="157">token</text>
-          <text class="tok" x="136" y="157">token</text>
-          <text class="tok" x="230" y="157">token</text>
-        </svg>
-        <figcaption>A hidden Markov model. My current work trains models like this as tractable proxies for a language model, so constraints on generated text can be computed exactly.</figcaption>
+      <figure class="photo">
+        <img src="1796135158096_b6d04fe106b64a58a5b821f0c7d8541b.jpg" alt="Photo of Hanzhang (Helen) Liu" width="1581" height="1186">
       </figure>
     </div>
 
